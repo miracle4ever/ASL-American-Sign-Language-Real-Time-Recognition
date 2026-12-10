@@ -1,0 +1,70 @@
+<!-- HTML Skeleton -->>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ASL ASAP!</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/knn-classifier@1.2.4/dist/knn-classifier.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>ASL <span class="accent">ASAP</span></h1>
+    <p class="tagline">Real-time fingerspelling recognition</p>
+    <button id="howToBtn" class="btn-ghost">How To / Instructions</button>
+  </header>
+
+  <div id="howToModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeHowTo" class="modal-close">×</button>
+      <h2>How To Start</h2>
+      <ol>
+        <li><strong>Train first:</strong> click each letter tile 15–30 times while holding that hand shape steady. Untrained letters can't be recognized yet.</li>
+        <li>Click <strong>Start</strong> to begin recognizing.</li>
+        <li>Hold a trained shape steady — it lands in the word once confirmed.</li>
+        <li>Use <strong>Delete</strong> to fix a wrong letter, <strong>Restart</strong> to clear the word, or <strong>Done</strong> to finish and hear it spoken.</li>
+      </ol>
+    </div>
+  </div>
+
+  <main class="app-layout">
+    <section class="video-panel">
+      <div class="video-wrap">
+        <video id="webcam" autoplay playsinline style="display:none"></video>
+        <canvas id="overlay" width="480" height="360"></canvas>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn btn-start">Start</button>
+        <button id="stopBtn" class="btn btn-stop">Stop</button>
+        <button id="restartBtn" class="btn btn-neutral">Restart</button>
+      </div>
+
+      <div class="word-row">
+        <div class="word-info">
+          <span class="current-letter" id="currentLetter" aria-live="polite">–</span>
+          <span class="word-display" id="wordDisplay" aria-live="polite" role="status">(listening...)</span>
+        </div>
+        <div class="word-actions">
+          <button id="deleteBtn" class="btn-small">Delete</button>
+          <button id="doneBtn" class="btn-small btn-done">Done</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="training-panel" id="trainingPanel">
+      <h2>Train Letters</h2>
+      <p class="hint">Click a letter 15–30 times while holding its hand shape. Grey = untrained, yellow = in progress, green = ready.</p>
+      <div class="letter-grid" id="letterGrid"></div>
+    
+      <div class="reference-panel">
+        <h3>ASL Alphabet Reference</h3>
+        <img src="asl-alphabet-chart.png" alt="ASL fingerspelling alphabet reference chart" class="reference-image" />
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
