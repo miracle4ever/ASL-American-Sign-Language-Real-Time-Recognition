@@ -2,6 +2,9 @@
 
 A browser-based real-time American Sign Language (ASL) recognition application that tracks hand landmarks via webcam, classifies signs dynamically using client-side machine learning, and converts spelled words into spoken audio.
 
+## Demo Video
+Demonstration/Tutorial Video: [ASL Real-Time Recognition Demo](https://youtu.be/YOUR_VIDEO_ID](https://youtu.be/rCr9QU9G3rw))
+
 ## Key Features
 - **Live Landmark Tracking:** Uses **MediaPipe** (`landmarks.js`) to extract 21 3D hand landmarks per video frame (~30 FPS) and normalizes coordinates into flat feature vectors.
 - **In-Browser KNN Training (`classifier.js` & `training.js`):** Users record 15–30 live hand samples per letter tile to train a **TensorFlow.js KNN Classifier** directly in the browser—no backend server or pre-recorded dataset required.
